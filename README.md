@@ -175,6 +175,32 @@ O fluxo de trabalho previsto é:
 - **Confiabilidade:** resultados e estatísticas devem ser consistentes.
 - **Evolução:** a arquitetura deve permitir novas funcionalidades sem comprometer o funcionamento existente.
 
+## Estrutura
+
+````
+liga-beach-tennis/
+│
+├── docs/
+│   ├── 01-visao-do-produto.md
+│   ├── 02-regras-de-negocio.md
+│   ├── 03-requisitos-funcionais.md
+│   ├── 04-requisitos-nao-funcionais.md
+│   ├── 05-atores-e-casos-de-uso.md
+│   ├── 06-fluxos-do-sistema.md
+│   ├── 07-modelagem-de-dados.md
+│   ├── 08-arquitetura.md
+│   ├── 09-prototipos.md
+│   ├── 10-plano-de-testes.md
+│   └── 11-decisoes-tecnicas.md
+│
+├── src/
+├── tests/
+│
+├── AGENTS.md
+├── README.md
+└── CHANGELOG.md
+````
+
 ## Licença
 
 A licença do projeto será definida futuramente.
