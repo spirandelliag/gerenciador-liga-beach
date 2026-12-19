@@ -9,7 +9,7 @@
 </div>
 
 <div class="cartao" style="max-width: 700px;">
-  {% if grupos %}
+  {% if grupos_formados %}
     <div class="cartao-titulo">
       <span>📊</span> Distribuição por grupo ({{ grupos|length }} grupo(s))
     </div>
@@ -23,9 +23,14 @@
         </ul>
       </div>
     {% endfor %}
-    <form method="POST" action="{{ url_for('admin_gerar_partidas', campeonato_id=campeonato.id) }}" data-confirm="Gerar partidas classificatórias com esta organização?">
-      <button type="submit" class="botao botao-primario">Gerar partidas classificatórias</button>
-    </form>
+    {% if partidas_geradas %}
+      <p>Partidas classificatórias já foram geradas.</p>
+      <a href="{{ url_for('campeonato_partidas', campeonato_id=campeonato.id) }}" class="botao botao-primario">Abrir partidas e lançar resultados</a>
+    {% else %}
+      <form method="POST" action="{{ url_for('admin_gerar_partidas', campeonato_id=campeonato.id) }}" data-confirm="Gerar partidas classificatórias com esta organização?">
+        <button type="submit" class="botao botao-primario">Gerar partidas classificatórias</button>
+      </form>
+    {% endif %}
   {% else %}
     <p>Nenhum grupo formado ainda.</p>
     <form method="POST" action="{{ url_for('admin_organizacao', campeonato_id=campeonato.id) }}" data-confirm="Realizar sorteio e distribuir inscritos em grupos?">
@@ -34,7 +39,7 @@
   {% endif %}
 </div>
 
-{% if grupos %}
+{% if grupos_formados %}
 <div class="cartao" style="margin-top: 1rem; max-width: 700px;">
   <div class="cartao-titulo"><span>✏️</span> Ajustar grupo de um jogador</div>
   <form method="POST" action="{{ url_for('admin_ajustar_grupo', campeonato_id=campeonato.id) }}">
@@ -43,7 +48,7 @@
       <select name="inscricao_id" style="font-size: 0.9rem; padding: 0.4rem;">
         {% for letra, jogadores in grupos.items() %}
           {% for j in jogadores %}
-            <option value="{{ j.jogador_id }}">{{ j.jogador_nome }} (Grupo {{ letra }})</option>
+            <option value="{{ j.inscricao_id }}">{{ j.jogador_nome }} (Grupo {{ letra }})</option>
           {% endfor %}
         {% endfor %}
       </select>

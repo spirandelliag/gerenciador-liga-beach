@@ -77,6 +77,7 @@ class OrganizacaoService:
         for inscricao in inscricoes:
             grupos.setdefault(inscricao.grupo or "Sem grupo", []).append(
                 {
+                    "inscricao_id": inscricao.id,
                     "jogador_id": inscricao.jogador_id,
                     "jogador_nome": inscricao.jogador.nome,
                 }

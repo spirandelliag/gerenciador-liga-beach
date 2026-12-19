@@ -30,7 +30,7 @@
           <span class="badge badge-{{ c.status }}">{{ c.status.replace('_', ' ') }}</span>
         </td>
         <td class="tabela-acao">
-          <a href="{{ url_for('campeonato_detalhe', campeonato_id=c.id) }}" class="botao botao-fantasma" style="font-size: 0.85rem; padding: 0.25rem 0.5rem;">Ver</a>
+          <a href="{{ url_for('campeonato_detalhe', campeonato_id=c.id) }}" class="botao botao-fantasma" style="font-size: 0.85rem; padding: 0.25rem 0.5rem;">Gerenciar</a>
           <a href="{{ url_for('admin_editar_campeonato', campeonato_id=c.id) }}" class="botao botao-fantasma" style="font-size: 0.85rem; padding: 0.25rem 0.5rem;">Editar</a>
           <form method="POST" action="{{ url_for('admin_excluir_campeonato', campeonato_id=c.id) }}" style="display:inline;" data-confirm="Excluir o campeonato {{ c.nome }}? Esta ação remove suas inscrições e não pode ser desfeita. Campeonatos com partidas não podem ser excluídos.">
             <button type="submit" class="botao botao-perigo" style="font-size: 0.85rem; padding: 0.25rem 0.5rem;">Excluir</button>

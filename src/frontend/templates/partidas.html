@@ -45,6 +45,13 @@
             {% else %}
               <div style="text-align:center; color: var(--cor-texto-suave); font-size: 0.9rem;">Aguardando resultado</div>
             {% endif %}
+            {% if admin %}
+              <div style="text-align:center; margin-top:0.75rem;">
+                <a href="{{ url_for('admin_detalhe_partida', partida_id=p.partida.id) }}" class="botao botao-primario">
+                  {% if p.resultado %}Editar resultado{% else %}Lançar resultado{% endif %}
+                </a>
+              </div>
+            {% endif %}
           </div>
         {% endfor %}
       {% else %}

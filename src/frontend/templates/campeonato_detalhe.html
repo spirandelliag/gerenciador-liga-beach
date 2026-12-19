@@ -31,6 +31,28 @@
   </div>
 </div>
 
+{% if admin %}
+<div class="cartao">
+  <div class="cartao-titulo"><span>⚙️</span> Gerenciar campeonato</div>
+  <p>Organize grupos, acompanhe partidas e lance placares por aqui.</p>
+  <div class="acoes-form" style="justify-content:flex-start;">
+    <a href="{{ url_for('admin_inscricoes', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Inscrições</a>
+    <a href="{{ url_for('admin_organizacao', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Sortear e organizar grupos</a>
+    <a href="{{ url_for('campeonato_partidas', campeonato_id=campeonato.id) }}" class="botao botao-primario">Partidas e resultados</a>
+  </div>
+  <details style="margin-top:1rem;">
+    <summary>Classificação e eliminatórias</summary>
+    <div class="acoes-form" style="justify-content:flex-start; margin-top:0.75rem;">
+      <form method="POST" action="{{ url_for('admin_calcular_classificacao', campeonato_id=campeonato.id) }}"><button type="submit" class="botao botao-fantasma">Recalcular classificação</button></form>
+      <form method="POST" action="{{ url_for('admin_gerar_duplas', campeonato_id=campeonato.id) }}" data-confirm="Gerar duplas com a classificação atual?"><button type="submit" class="botao botao-fantasma">Gerar duplas</button></form>
+      <form method="POST" action="{{ url_for('admin_gerar_semifinais', campeonato_id=campeonato.id) }}" data-confirm="Gerar as semifinais?"><button type="submit" class="botao botao-fantasma">Gerar semifinais</button></form>
+      <form method="POST" action="{{ url_for('admin_gerar_final', campeonato_id=campeonato.id) }}" data-confirm="Gerar a final?"><button type="submit" class="botao botao-fantasma">Gerar final</button></form>
+      <form method="POST" action="{{ url_for('admin_definir_campeao', campeonato_id=campeonato.id) }}"><button type="submit" class="botao botao-fantasma">Apurar campeão</button></form>
+    </div>
+  </details>
+</div>
+{% endif %}
+
 {% if campeonato.status == 'inscricoes_abertas' and not admin %}
 <div class="cartao">
   {% if session.get('atleta_id') %}
@@ -52,7 +74,7 @@
 {% endif %}
 
 <nav style="display:flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
-  <a href="{{ url_for('campeonato_participantes', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Participantes</a>
+  <a href="{{ url_for('campeonato_participantes', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Grupos e participantes</a>
   <a href="{{ url_for('campeonato_partidas', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Partidas</a>
   <a href="{{ url_for('campeonato_classificacao', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Classificação</a>
   <a href="{{ url_for('campeonato_eliminatorias', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Eliminatórias</a>

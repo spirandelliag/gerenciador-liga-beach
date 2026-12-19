@@ -494,10 +494,20 @@ def create_app(config_name=None):
             except NegocioException as e:
                 return resposta_erro(str(e.mensagem))
         grupos = OrganizacaoService.visualizar_grupos(campeonato_id)
+        grupos_formados = bool(grupos) and "Sem grupo" not in grupos
+        etapa_classificatoria = Etapa.query.filter_by(
+            campeonato_id=campeonato_id, tipo="classificatoria"
+        ).first()
+        partidas_geradas = bool(
+            etapa_classificatoria
+            and Partida.query.filter_by(etapa_id=etapa_classificatoria.id).count()
+        )
         return render_template(
             "admin_organizacao.html",
             campeonato=campeonato,
             grupos=grupos,
+            grupos_formados=grupos_formados,
+            partidas_geradas=partidas_geradas,
         )
 
     @app.route("/admin/campeonato/<int:campeonato_id>/ajustar-grupo", methods=["POST"])
@@ -529,7 +539,12 @@ def create_app(config_name=None):
     @admin_obrigatorio
     def admin_detalhe_partida(partida_id):
         detalhe = PartidaService.detalhar_partida(partida_id)
-        return render_template("admin_detalhe_partida.html", **detalhe)
+        partida = PartidaService.buscar_partida(partida_id)
+        return render_template(
+            "admin_detalhe_partida.html",
+            campeonato_id=partida.etapa.campeonato_id,
+            **detalhe,
+        )
 
     # -------------------------- Admin resultados --------------------------
 

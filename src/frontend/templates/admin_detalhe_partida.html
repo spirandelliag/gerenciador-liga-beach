@@ -5,7 +5,7 @@
 {% block conteudo %}
 <div class="titulo-pagina">
   <span>🏓</span> Partida {{ partida.numero }}
-  <a href="{{ url_for('campeonato_partidas', campeonato_id=partida.etapa_id|default(0) if false else 0) }}" class="botao botao-fantasma" style="margin-left: auto;">Voltar</a>
+  <a href="{{ url_for('campeonato_partidas', campeonato_id=campeonato_id) }}" class="botao botao-fantasma" style="margin-left: auto;">Voltar</a>
 </div>
 
 <div class="cartao" style="max-width: 640px;">
