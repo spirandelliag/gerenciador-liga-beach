@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block titulo %}Painel Administrativo{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>⚙️</span> Painel Administrativo
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="valor">{{ campeonatos|length }}</div>
+    <div class="rotulo">Campeonatos</div>
+  </div>
+  <div class="stat">
+    <div class="valor">{{ estatisticas.total_inscritos }}</div>
+    <div class="rotulo">Inscrições totais</div>
+  </div>
+  <div class="stat">
+    <div class="valor">
+      {{ estatisticas.em_andamento }}
+    </div>
+    <div class="rotulo">Em andamento</div>
+  </div>
+  <div class="stat">
+    <div class="valor">
+      {{ estatisticas.finalizados }}
+    </div>
+    <div class="rotulo">Finalizados</div>
+  </div>
+</div>
+
+<div class="cartao">
+  <div class="cartao-titulo">
+    <span>🏆</span> Campeonatos cadastrados
+  </div>
+  {% if campeonatos %}
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Data</th>
+          <th>Situação</th>
+          <th>Inscrições</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in campeonatos %}
+          <tr>
+            <td><strong>{{ c.nome }}</strong></td>
+            <td>{{ c.data or '—' }}</td>
+            <td><span class="badge badge-{{ c.status }}">{{ c.status.replace('_', ' ') }}</span></td>
+            <td>{{ inscricoes_por_campeonato[c.id] }}</td>
+            <td>
+              <a href="{{ url_for('campeonato_detalhe', campeonato_id=c.id) }}" class="botao botao-fantasma" style="padding: 0.25rem 0.6rem; font-size: 0.85rem;">Ver</a>
+              <a href="{{ url_for('admin_editar_campeonato', campeonato_id=c.id) }}" class="botao botao-fantasma" style="padding: 0.25rem 0.6rem; font-size: 0.85rem;">Editar</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Nenhum campeonato cadastrado.</p>
+  {% endif %}
+  <div class="acoes-form" style="justify-content: flex-start;">
+    <a href="{{ url_for('admin_novo_campeonato') }}" class="botao botao-primario">Criar campeonato</a>
+  </div>
+</div>
+{% endblock %}

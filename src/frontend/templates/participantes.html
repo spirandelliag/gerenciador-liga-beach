@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block titulo %}Participantes — {{ campeonato.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>👥</span> Participantes
+  <a href="{{ url_for('campeonato_detalhe', campeonato_id=campeonato.id) }}" class="botao botao-fantasma" style="margin-left: auto;">Voltar</a>
+</div>
+
+<div class="cartao">
+  <div class="cartao-titulo"><span>📋</span> Inscritos ({{ inscricoes|length }})</div>
+  {% if grupos %}
+    {% for letra, jogadores in grupos.items() %}
+      <div style="margin-bottom: 1rem;">
+        <strong style="font-size: 1.1rem;">Grupo {{ letra }}</strong>
+        <ul style="list-style:none; padding: 0; margin: 0.25rem 0;">
+          {% for j in jogadores %}
+            <li style="padding: 0.2rem 0;">{{ loop.index }}. {{ j.jogador_nome }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  {% else %}
+    <ul style="list-style:none; padding: 0;">
+      {% for i in inscricoes %}
+        <li style="padding: 0.4rem 0; border-bottom: 1px solid var(--cor-borda);">• {{ i.jogador_nome }}</li>
+      {% else %}
+        <li>Nenhum inscrito.</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endblock %}

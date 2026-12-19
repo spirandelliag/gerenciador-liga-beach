@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block titulo %}Organização — {{ campeonato.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>🎲</span> Organização e Sorteio
+  <a href="{{ url_for('campeonato_detalhe', campeonato_id=campeonato.id) }}" class="botao botao-fantasma" style="margin-left: auto;">Voltar ao campeonato</a>
+</div>
+
+<div class="cartao" style="max-width: 700px;">
+  {% if grupos %}
+    <div class="cartao-titulo">
+      <span>📊</span> Distribuição por grupo ({{ grupos|length }} grupo(s))
+    </div>
+    {% for letra, jogadores in grupos.items() %}
+      <div style="margin-bottom: 1rem;">
+        <strong style="font-size: 1.1rem;">Grupo {{ letra }}</strong>
+        <ul style="list-style:none; padding: 0; margin: 0.25rem 0;">
+          {% for j in jogadores %}
+            <li style="padding: 0.2rem 0;">{{ loop.index }}. {{ j.jogador_nome }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+    <form method="POST" action="{{ url_for('admin_gerar_partidas', campeonato_id=campeonato.id) }}" data-confirm="Gerar partidas classificatórias com esta organização?">
+      <button type="submit" class="botao botao-primario">Gerar partidas classificatórias</button>
+    </form>
+  {% else %}
+    <p>Nenhum grupo formado ainda.</p>
+    <form method="POST" action="{{ url_for('admin_organizacao', campeonato_id=campeonato.id) }}" data-confirm="Realizar sorteio e distribuir inscritos em grupos?">
+      <button type="submit" class="botao botao-primario">Realizar sorteio / organizar grupos</button>
+    </form>
+  {% endif %}
+</div>
+
+{% if grupos %}
+<div class="cartao" style="margin-top: 1rem; max-width: 700px;">
+  <div class="cartao-titulo"><span>✏️</span> Ajustar grupo de um jogador</div>
+  <form method="POST" action="{{ url_for('admin_ajustar_grupo', campeonato_id=campeonato.id) }}">
+    <div class="campo" style="display:inline-block; margin-right: 1rem;">
+      <label>Inscrição</label>
+      <select name="inscricao_id" style="font-size: 0.9rem; padding: 0.4rem;">
+        {% for letra, jogadores in grupos.items() %}
+          {% for j in jogadores %}
+            <option value="{{ j.jogador_id }}">{{ j.jogador_nome }} (Grupo {{ letra }})</option>
+          {% endfor %}
+        {% endfor %}
+      </select>
+    </div>
+    <div class="campo" style="display:inline-block;">
+      <label>Novo grupo</label>
+      <select name="grupo" style="font-size: 0.9rem; padding: 0.4rem;">
+        {% for letra in grupos.keys() %}
+          <option value="{{ letra }}">{{ letra }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="botao botao-primario" style="margin-top: 0.7rem;">Atualizar</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

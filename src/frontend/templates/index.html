@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block titulo %}Campeonatos — Liga Beach Tennis{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>🎾</span> Campeonatos
+</div>
+<p class="subtitulo">Acompanhe as edições da liga de Beach Tennis.</p>
+
+{% if campeonatos %}
+  <div class="grade">
+    {% for c in campeonatos %}
+      <div class="cartao-campeonato">
+        <h3>{{ c.nome }}</h3>
+        <div class="meta">
+          {% if c.data %}<strong>Data:</strong> {{ c.data }}{% endif %}
+          {% if c.local %} | <strong>Local:</strong> {{ c.local }}{% endif %}
+          <br><strong>Situação:</strong>
+          <span class="badge badge-{{ c.status }}">{{ c.status.replace('_', ' ') }}</span>
+        </div>
+        <div class="acao">
+          <a href="{{ url_for('campeonato_detalhe', campeonato_id=c.id) }}" class="botao botao-primario">Acompanhar</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="cartao">
+    <p>Nenhum campeonato cadastrado ainda.</p>
+    {% if admin %}
+      <a href="{{ url_for('admin_novo_campeonato') }}" class="botao botao-primario">Criar primeiro campeonato</a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

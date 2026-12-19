@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titulo %}Resultado — Partida {{ partida.numero }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>📝</span> Registrar Resultado
+</div>
+<div class="cartao formulario" style="max-width: 520px;">
+  <form method="POST" action="{{ url_for('admin_resultado', partida_id=partida.id) }}">
+    <p><strong>Lado A:</strong> {% for j in lado_a %}{{ j.jogador_nome }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    <p><strong>Lado B:</strong> {% for j in lado_b %}{{ j.jogador_nome }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    <div class="campo" style="display:inline-block; margin-right: 0.75rem;">
+      <label for="pontos_lado_a">Pontos Lado A</label>
+      <input type="number" id="pontos_lado_a" name="pontos_lado_a" min="0" required style="width: 100px;">
+    </div>
+    <div class="campo" style="display:inline-block;">
+      <label for="pontos_lado_b">Pontos Lado B</label>
+      <input type="number" id="pontos_lado_b" name="pontos_lado_b" min="0" required style="width: 100px;">
+    </div>
+    <div class="acoes-form" style="margin-top: 1rem;">
+      <a href="{{ url_for('admin_detalhe_partida', partida_id=partida.id) }}" class="botao botao-fantasma">Cancelar</a>
+      <button type="submit" class="botao botao-primario">Salvar resultado</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

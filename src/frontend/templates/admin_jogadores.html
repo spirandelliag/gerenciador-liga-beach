@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block titulo %}Gerenciar Jogadores{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>👥</span> Gerenciar Jogadores
+</div>
+<a href="{{ url_for('admin_novo_jogador') }}" class="botao botao-primario" style="margin-bottom: 1rem; display: inline-block;">+ Cadastrar jogador</a>
+
+<table class="tabela">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Contato</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for j in jogadores %}
+      <tr>
+        <td><strong>{{ j.nome }}</strong></td>
+        <td>{{ j.contato or '—' }}</td>
+        <td class="tabela-acao">
+          <a href="{{ url_for('admin_editar_jogador', jogador_id=j.id) }}" class="botao botao-fantasma" style="font-size: 0.85rem; padding: 0.25rem 0.5rem;">Editar</a>
+          <form method="POST" action="{{ url_for('admin_remover_jogador', jogador_id=j.id) }}" style="display:inline;" data-confirm="Remover este jogador? Isso só é permitido se ele não participou de partidas.">
+            <button type="submit" class="botao botao-perigo" style="font-size: 0.85rem; padding: 0.25rem 0.5rem;">Remover</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="3">Nenhum jogador cadastrado.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

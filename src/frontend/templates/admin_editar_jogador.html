@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar Jogador — {{ jogador.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>✏️</span> Editar Jogador
+</div>
+<div class="cartao formulario">
+  <form method="POST" action="{{ url_for('admin_editar_jogador', jogador_id=jogador.id) }}">
+    <div class="campo">
+      <label for="nome">Nome do jogador *</label>
+      <input type="text" id="nome" name="nome" required value="{{ jogador.nome }}">
+    </div>
+    <div class="campo">
+      <label for="contato">Contato</label>
+      <input type="text" id="contato" name="contato" value="{{ jogador.contato or '' }}">
+    </div>
+    <div class="acoes-form">
+      <a href="{{ url_for('admin_jogadores') }}" class="botao botao-fantasma">Cancelar</a>
+      <button type="submit" class="botao botao-primario">Salvar alterações</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

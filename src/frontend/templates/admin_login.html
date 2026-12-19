@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block titulo %}Acesso Administrativo — Liga Beach Tennis{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">Acesso Administrativo</div>
+<div class="cartao formulario">
+  <form method="POST" action="{{ url_for('login') }}">
+    <div class="campo">
+      <label for="username">Identificação</label>
+      <input type="text" id="username" name="username" required autocomplete="username">
+    </div>
+    <div class="campo">
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" name="senha" required autocomplete="current-password">
+    </div>
+    <div class="acoes-form">
+      <a href="{{ url_for('index') }}" class="botao botao-fantasma">Cancelar</a>
+      <button type="submit" class="botao botao-primario">Entrar</button>
+    </div>
+  </form>
+  <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--cor-texto-suave);">
+    Credenciais padrão de desenvolvimento: <strong>admin</strong> / <strong>admin123</strong>
+  </p>
+</div>
+{% endblock %}

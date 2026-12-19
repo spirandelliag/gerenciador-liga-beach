@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar Campeonato — {{ campeonato.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>✏️</span> Editar Campeonato
+</div>
+<div class="cartao formulario">
+  <form method="POST" action="{{ url_for('admin_editar_campeonato', campeonato_id=campeonato.id) }}">
+    <div class="campo">
+      <label for="nome">Nome do campeonato *</label>
+      <input type="text" id="nome" name="nome" required value="{{ campeonato.nome }}">
+    </div>
+    <div class="campo">
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" name="descricao" rows="3">{{ campeonato.descricao or '' }}</textarea>
+    </div>
+    <div class="campo">
+      <label for="data">Data</label>
+      <input type="date" id="data" name="data" value="{{ campeonato.data or '' }}">
+    </div>
+    <div class="campo">
+      <label for="local">Local</label>
+      <input type="text" id="local" name="local" value="{{ campeonato.local or '' }}">
+    </div>
+    <div class="campo">
+      <label for="status">Situação</label>
+      <select id="status" name="status">
+        <option value="preparacao" {% if campeonato.status=='preparacao' %}selected{% endif %}>Preparação</option>
+        <option value="inscricoes_abertas" {% if campeonato.status=='inscricoes_abertas' %}selected{% endif %}>Inscrições abertas</option>
+        <option value="inscricoes_encerradas" {% if campeonato.status=='inscricoes_encerradas' %}selected{% endif %}>Inscrições encerradas</option>
+        <option value="organizacao" {% if campeonato.status=='organizacao' %}selected{% endif %}>Organização</option>
+        <option value="andamento" {% if campeonato.status=='andamento' %}selected{% endif %}>Andamento</option>
+        <option value="finalizado" {% if campeonato.status=='finalizado' %}selected{% endif %}>Finalizado</option>
+      </select>
+    </div>
+    <div class="acoes-form">
+      <a href="{{ url_for('admin_campeonatos') }}" class="botao botao-fantasma">Cancelar</a>
+      <button type="submit" class="botao botao-primario">Salvar alterações</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

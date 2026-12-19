@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block titulo %}Eliminatórias — {{ campeonato.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>🥊</span> Eliminatórias
+  <a href="{{ url_for('campeonato_detalhe', campeonato_id=campeonato.id) }}" class="botao botao-fantasma" style="margin-left: auto;">Voltar</a>
+</div>
+
+{% if duplas %}
+<div class="cartao" style="margin-bottom: 1.5rem;">
+  <div class="cartao-titulo"><span>🤝</span> Duplas classificadas</div>
+  <div class="eliminatorias-grid">
+    {% for d in duplas %}
+      <div class="dupla-card">
+        <h4>{{ d.identificacao }}</h4>
+        <ul class="dupla-integrantes">
+          {% for i in d.integrantes %}
+            <li>• {{ i.jogador_nome }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if semifinais %}
+<div class="cartao" style="margin-bottom: 1.5rem;">
+  <div class="cartao-titulo"><span>⚔️</span> Semifinais</div>
+  {% for sf in semifinais %}
+    <div class="partida" style="margin-bottom: 1rem;">
+      <div class="partida-cabecalho">
+        <span class="partida-numero">{{ sf.partida.numero }}</span>
+        <span class="badge badge-{{ sf.partida.status }}">{{ sf.partida.status }}</span>
+      </div>
+      <div style="display:flex; justify-content: space-between; align-items: center;">
+        <div style="text-align:center; flex:1;">
+          <strong>{{ sf.dupla_a }}</strong><br>
+          <span style="font-size:0.85rem; color: var(--cor-texto-suave);">{{ sf.integrantes_a|join(', ') }}</span>
+        </div>
+        <div style="font-size: 1.5rem; font-weight: 700;">×</div>
+        <div style="text-align:center; flex:1;">
+          <strong>{{ sf.dupla_b }}</strong><br>
+          <span style="font-size:0.85rem; color: var(--cor-texto-suave);">{{ sf.integrantes_b|join(', ') }}</span>
+        </div>
+      </div>
+      {% if sf.resultado %}
+        <div class="resultado-partida" style="text-align:center; margin: 0.5rem 0;">
+          {{ sf.resultado.pontos_lado_a }} × {{ sf.resultado.pontos_lado_b }}
+          {% if sf.vencedor_lado == 'A' %}<span style="color: var(--cor-sucesso); font-weight:600;"> — Venceu {{ sf.dupla_a }}</span>
+          {% elif sf.vencedor_lado == 'B' %}<span style="color: var(--cor-sucesso); font-weight:600;"> — Venceu {{ sf.dupla_b }}</span>{% endif %}
+        </div>
+      {% else %}
+        <div style="text-align:center; color: var(--cor-texto-suave); font-size: 0.9rem;">Aguardando resultado</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if final %}
+<div class="cartao">
+  <div class="cartao-titulo"><span>🏆</span> Final</div>
+  <div class="partida">
+    <div class="partida-cabecalho">
+      <span class="partida-numero">{{ final.partida.numero }}</span>
+      <span class="badge badge-{{ final.partida.status }}">{{ final.partida.status }}</span>
+    </div>
+    <div style="display:flex; justify-content: space-between; align-items: center;">
+      <div style="text-align:center; flex:1;">
+        <strong>Finalista A</strong><br>
+        <span style="font-size:0.85rem; color: var(--cor-texto-suave);">{{ final.lado_a|join(', ') }}</span>
+      </div>
+      <div style="font-size: 1.5rem; font-weight: 700;">×</div>
+      <div style="text-align:center; flex:1;">
+        <strong>Finalista B</strong><br>
+        <span style="font-size:0.85rem; color: var(--cor-texto-suave);">{{ final.lado_b|join(', ') }}</span>
+      </div>
+    </div>
+    {% if final.resultado %}
+      <div class="resultado-partida" style="text-align:center; margin: 0.5rem 0;">
+        {{ final.resultado.pontos_lado_a }} × {{ final.resultado.pontos_lado_b }}
+        {% if final.vencedor_lado == 'A' %}<span style="color: var(--cor-sucesso); font-weight:600;"> — Venceu Finalista A</span>
+        {% elif final.vencedor_lado == 'B' %}<span style="color: var(--cor-sucesso); font-weight:600;"> — Venceu Finalista B</span>{% endif %}
+      </div>
+    {% else %}
+      <div style="text-align:center; color: var(--cor-texto-suave); font-size: 0.9rem;">Aguardando resultado da final</div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+{% if not duplas and not semifinais and not final %}
+<div class="cartao">
+  <p>As eliminatórias ainda não foram iniciadas. Elas são geradas após a conclusão da fase classificatória.</p>
+</div>
+{% endif %}
+{% endblock %}

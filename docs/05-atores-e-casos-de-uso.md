@@ -46,28 +46,17 @@ O administrador possui autorização para executar operações administrativas, 
 
 ### 2.2. Participante
 
-**Descrição:** Jogador inscrito em um campeonato.
-
-O participante representa o usuário interessado em acompanhar sua participação e consultar as informações da competição.
+**Descrição:** Jogador que cria uma conta e participa de um ou mais campeonatos.
 
 **Responsabilidades:**
-- Consultar informações do campeonato.
-- Visualizar participantes inscritos.
-- Consultar grupos.
-- Visualizar partidas.
-- Consultar resultados.
-- Acompanhar a classificação.
-- Visualizar as duplas eliminatórias.
-- Acompanhar semifinais e finais.
-- Consultar o campeão.
+- Criar e acessar sua conta.
+- Inscrever-se em campeonatos com inscrições abertas.
+- Acompanhar suas partidas e resultados.
+- Consultar participantes, grupos, classificação e etapas eliminatórias.
 
 **Permissões:**
 
-Na versão inicial, o participante possui acesso de consulta às informações disponibilizadas pelo sistema.
-
-Não é necessário que cada participante possua uma conta individual para que essas informações sejam consultadas.
-
-A implementação de autenticação individual poderá ser considerada futuramente.
+O atleta pode gerenciar sua própria inscrição por meio do fluxo de entrada no campeonato e consultar as informações públicas. O registro e a edição dos placares continuam restritos ao administrador.
 
 ## 3. Limites de atuação dos atores
 
@@ -77,7 +66,8 @@ A implementação de autenticação individual poderá ser considerada futuramen
 | Editar campeonato | Sim | Não |
 | Cadastrar jogadores | Sim | Não |
 | Editar jogadores | Sim | Não |
-| Inscrever jogadores | Sim | Não |
+| Inscrever jogadores (gestão administrativa) | Sim | Não |
+| Inscrever-se em campeonato aberto | Não | Sim |
 | Cancelar inscrições | Sim | Não |
 | Encerrar inscrições | Sim | Não |
 | Realizar sorteio | Sim | Não |

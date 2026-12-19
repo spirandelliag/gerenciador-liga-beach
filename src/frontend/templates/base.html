@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Liga Beach Tennis{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container">
+      <a href="{{ url_for('index') }}" class="marca">Liga Beach Tennis</a>
+      <nav class="navegacao">
+        <a href="{{ url_for('index') }}">Início</a>
+        <a href="{{ url_for('index') }}">Campeonatos</a>
+        {% if admin or session.get('admin_id') %}
+          <a href="{{ url_for('admin_dashboard') }}">Painel Admin</a>
+          <a href="{{ url_for('logout') }}">Sair</a>
+        {% elif session.get('atleta_id') %}
+          <a href="{{ url_for('area_atleta') }}">Minha área</a>
+          <form method="POST" action="{{ url_for('atleta_logout') }}" style="display:inline;">
+            <button type="submit" class="botao-link">Sair</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('atleta_login') }}">Área do atleta</a>
+          <a href="{{ url_for('login') }}">Acesso Admin</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% if mensagens %}
+        <div class="mensagens">
+          {% for categoria, mensagem in mensagens %}
+            <div class="alerta {{ categoria }}">{{ mensagem }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer style="padding: 2rem 0; border-top: 1px solid var(--cor-borda); margin-top: 2rem; color: var(--cor-texto-suave); font-size: 0.9rem; text-align: center;">
+    Liga Beach Tennis &bull; Gerenciamento de ligas no formato Reizinho
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

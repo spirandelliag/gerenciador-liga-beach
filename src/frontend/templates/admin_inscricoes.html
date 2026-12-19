@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inscrições — {{ campeonato.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>📝</span> Inscrições
+  <a href="{{ url_for('campeonato_detalhe', campeonato_id=campeonato.id) }}" class="botao botao-fantasma" style="margin-left: auto;">Voltar ao campeonato</a>
+</div>
+
+<div class="cartao" style="max-width: 600px;">
+  <form method="POST" action="{{ url_for('admin_inscricoes', campeonato_id=campeonato.id) }}">
+    <div class="campo">
+      <label for="jogador_id">Inscrever jogador</label>
+      <select id="jogador_id" name="jogador_id" required>
+        <option value="">Selecione um jogador</option>
+        {% for j in jogadores %}
+          <option value="{{ j.id }}">{{ j.nome }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="acoes-form">
+      <button type="submit" class="botao botao-primario">Inscrever</button>
+    </div>
+  </form>
+</div>
+
+<div class="cartao" style="margin-top: 1rem;">
+  <div class="cartao-titulo">
+    <span>📋</span> Inscritos ({{ inscricoes|length }})
+  </div>
+  {% if inscricoes %}
+    <table class="tabela">
+      <thead>
+        <tr><th>Jogador</th><th>Status</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        {% for i in inscricoes %}
+          <tr>
+            <td><strong>{{ i.jogador_nome }}</strong></td>
+            <td><span class="badge badge-{{ i.status }}">{{ i.status }}</span></td>
+            <td class="tabela-acao">
+              {% if i.status == 'ativa' %}
+                <form method="POST" action="{{ url_for('admin_cancelar_inscricao', inscricao_id=i.id) }}" style="display:inline;" data-confirm="Cancelar inscrição deste jogador?">
+                  <button type="submit" class="botao botao-perigo" style="font-size: 0.85rem; padding: 0.25rem 0.5rem;">Cancelar</button>
+                </form>
+              {% else %}
+                <span style="font-size: 0.85rem; color: var(--cor-texto-suave);">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Nenhum inscrito.</p>
+  {% endif %}
+</div>
+
+{% if inscricoes|selectattr('status', 'equalto', 'ativa')|list | length > 0 and campeonato.status in ('inscricoes_encerradas', 'organizacao', 'andamento') == false %}
+<div class="cartao" style="margin-top: 1rem;">
+  <form method="POST" action="{{ url_for('admin_encerrar_inscricoes', campeonato_id=campeonato.id) }}" data-confirm="Encerrar inscrições? Após encerrar, não será possível inscrever novos jogadores.">
+    <button type="submit" class="botao botao-primario">Encerrar inscrições</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

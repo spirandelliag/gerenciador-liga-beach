@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block titulo %}Classificação — {{ campeonato.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>📊</span> Classificação Individual
+  <a href="{{ url_for('campeonato_detalhe', campeonato_id=campeonato.id) }}" class="botao botao-fantasma" style="margin-left: auto;">Voltar</a>
+</div>
+
+<div class="cartao">
+  <div class="cartao-titulo"><span>🏆</span> Classificação (critérios: vitórias, depois saldo de pontos)</div>
+  <p style="font-size: 0.9rem; color: var(--cor-texto-suave); margin-bottom: 1rem;">
+    O saldo é calculado como pontos feitos menos pontos sofridos em todas as partidas.
+  </p>
+  {% if classificacao %}
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th>Pos.</th><th>Jogador</th><th>Grupo</th><th>Vitórias</th><th>Derrotas</th><th>Pontos feitos</th><th>Pontos sofridos</th><th>Saldo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in classificacao %}
+          <tr>
+            <td><strong>{{ c.posicao or loop.index }}</strong></td>
+            <td>{{ c.jogador_nome }}</td>
+            <td>{{ c.grupo or '—' }}</td>
+            <td>{{ c.vitorias }}</td>
+            <td>{{ c.derrotas }}</td>
+            <td>{{ c.pontos_feitos }}</td>
+            <td>{{ c.pontos_sofridos }}</td>
+            <td>{{ c.saldo_pontos }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Nenhuma classificação calculada ainda. Registre os resultados das partidas para gerar a classificação.</p>
+  {% endif %}
+</div>
+{% endblock %}

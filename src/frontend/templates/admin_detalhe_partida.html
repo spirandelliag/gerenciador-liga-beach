@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block titulo %}Partida {{ partida.numero }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>🏓</span> Partida {{ partida.numero }}
+  <a href="{{ url_for('campeonato_partidas', campeonato_id=partida.etapa_id|default(0) if false else 0) }}" class="botao botao-fantasma" style="margin-left: auto;">Voltar</a>
+</div>
+
+<div class="cartao" style="max-width: 640px;">
+  <div class="partida-cabecalho">
+    <div>
+      <span class="partida-numero">Partida {{ partida.numero }}</span>
+      <br>
+      <span class="badge badge-{{ partida.status }}">{{ partida.status }}</span>
+    </div>
+  </div>
+
+  <div class="lados">
+    <div class="lado">
+      <div class="lado titulo">Lado A</div>
+      {% for j in lado_a %}
+        <div class="jogador-partida">• {{ j.jogador_nome }}</div>
+      {% endfor %}
+    </div>
+    <div class="lado">
+      <div class="lado titulo">Lado B</div>
+      {% for j in lado_b %}
+        <div class="jogador-partida">• {{ j.jogador_nome }}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if resultado %}
+    <div class="resultado-partida" style="text-align:center; margin: 1rem 0;">
+      {{ resultado.pontos_lado_a }} × {{ resultado.pontos_lado_b }}
+      {% if vencedor_lado == 'A' %}<span style="color: var(--cor-sucesso);"> — Venceu Lado A</span>
+      {% elif vencedor_lado == 'B' %}<span style="color: var(--cor-sucesso);"> — Venceu Lado B</span>{% endif %}
+    </div>
+    <form method="POST" action="{{ url_for('admin_editar_resultado', partida_id=partida.id) }}" data-confirm="Corrigir o resultado desta partida? A classificação será recalculada.">
+      <div class="campo" style="display:inline-block; margin-right: 0.75rem;">
+        <label>Pontos Lado A</label>
+        <input type="number" name="pontos_lado_a" value="{{ resultado.pontos_lado_a }}" min="0" required style="width: 90px;">
+      </div>
+      <div class="campo" style="display:inline-block;">
+        <label>Pontos Lado B</label>
+        <input type="number" name="pontos_lado_b" value="{{ resultado.pontos_lado_b }}" min="0" required style="width: 90px;">
+      </div>
+      <button type="submit" class="botao botao-primario" style="margin-top: 0.7rem;">Salvar correção</button>
+    </form>
+  {% else %}
+    <form method="POST" action="{{ url_for('admin_resultado', partida_id=partida.id) }}">
+      <div class="campo" style="display:inline-block; margin-right: 0.75rem;">
+        <label>Pontos Lado A</label>
+        <input type="number" name="pontos_lado_a" min="0" required style="width: 90px;">
+      </div>
+      <div class="campo" style="display:inline-block;">
+        <label>Pontos Lado B</label>
+        <input type="number" name="pontos_lado_b" min="0" required style="width: 90px;">
+      </div>
+      <button type="submit" class="botao botao-primario" style="margin-top: 0.7rem;">Salvar resultado</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

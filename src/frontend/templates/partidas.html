@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block titulo %}Partidas — {{ campeonato.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>🏓</span> Partidas
+  <a href="{{ url_for('campeonato_detalhe', campeonato_id=campeonato.id) }}" class="botao botao-fantasma" style="margin-left: auto;">Voltar</a>
+</div>
+
+{% if partidas_por_etapa %}
+  {% for etapa_id, dados in partidas_por_etapa.items() %}
+    <div class="cartao" style="margin-bottom: 1.5rem;">
+      <div class="cartao-titulo">
+        <span>📅</span> {{ dados.etapa.nome }}
+        <span class="badge badge-{{ dados.etapa.status }}">{{ dados.etapa.status }}</span>
+      </div>
+      {% if dados.partidas %}
+        {% for p in dados.partidas %}
+          <div class="partida">
+            <div class="partida-cabecalho">
+              <span class="partida-numero">Partida {{ p.partida.numero }}</span>
+              <span class="badge badge-{{ p.partida.status }}">{{ p.partida.status }}</span>
+            </div>
+            <div class="lados">
+              <div class="lado">
+                <div class="lado titulo">Lado A</div>
+                {% for j in p.lado_a %}
+                  <div class="jogador-partida">• {{ j.jogador_nome }}</div>
+                {% endfor %}
+              </div>
+              <div class="lado">
+                <div class="lado titulo">Lado B</div>
+                {% for j in p.lado_b %}
+                  <div class="jogador-partida">• {{ j.jogador_nome }}</div>
+                {% endfor %}
+              </div>
+            </div>
+            {% if p.resultado %}
+              <div class="resultado-partida" style="text-align:center; margin: 0.5rem 0;">
+                {{ p.resultado.pontos_lado_a }} × {{ p.resultado.pontos_lado_b }}
+                {% if p.vencedor_lado == 'A' %}<span style="color: var(--cor-sucesso); font-weight:600;"> — Venceu Lado A</span>
+                {% elif p.vencedor_lado == 'B' %}<span style="color: var(--cor-sucesso); font-weight:600;"> — Venceu Lado B</span>{% endif %}
+              </div>
+            {% else %}
+              <div style="text-align:center; color: var(--cor-texto-suave); font-size: 0.9rem;">Aguardando resultado</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>Nenhuma partida gerada nesta etapa.</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="cartao">
+    <p>Não há partidas cadastradas para este campeonato.</p>
+  </div>
+{% endif %}
+{% endblock %}

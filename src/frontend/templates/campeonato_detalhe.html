@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ campeonato.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="titulo-pagina">
+  <span>🏆</span> {{ campeonato.nome }}
+  {% if admin %}
+    <a href="{{ url_for('admin_editar_campeonato', campeonato_id=campeonato.id) }}" class="botao botao-fantasma" style="margin-left: auto;">Editar</a>
+  {% endif %}
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="valor">{{ campeonato.data or '—' }}</div>
+    <div class="rotulo">Data</div>
+  </div>
+  <div class="stat">
+    <div class="valor">{{ campeonato.local or '—' }}</div>
+    <div class="rotulo">Local</div>
+  </div>
+  <div class="stat">
+    <div class="valor">{{ inscritos|length }}</div>
+    <div class="rotulo">Participantes</div>
+  </div>
+  <div class="stat">
+    <div class="valor">
+      <span class="badge badge-{{ campeonato.status }}">{{ campeonato.status.replace('_', ' ') }}</span>
+    </div>
+    <div class="rotulo">Situação</div>
+  </div>
+</div>
+
+{% if campeonato.status == 'inscricoes_abertas' and not admin %}
+<div class="cartao">
+  {% if session.get('atleta_id') %}
+    {% if atleta_inscrito %}
+      <p><strong>Você já está inscrito neste campeonato.</strong></p>
+      <a href="{{ url_for('area_atleta') }}" class="botao botao-fantasma">Acompanhar minhas partidas</a>
+    {% else %}
+      <p>Inscrições abertas. Entre na competição para acompanhar suas partidas e resultados.</p>
+      <form method="POST" action="{{ url_for('atleta_inscrever', campeonato_id=campeonato.id) }}">
+        <button type="submit" class="botao botao-primario">Inscrever-me</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <p>Inscrições abertas para atletas.</p>
+    <a href="{{ url_for('atleta_cadastro', next=request.path) }}" class="botao botao-primario">Criar conta para participar</a>
+    <a href="{{ url_for('atleta_login', next=request.path) }}" class="botao botao-fantasma">Já tenho conta</a>
+  {% endif %}
+</div>
+{% endif %}
+
+<nav style="display:flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+  <a href="{{ url_for('campeonato_participantes', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Participantes</a>
+  <a href="{{ url_for('campeonato_partidas', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Partidas</a>
+  <a href="{{ url_for('campeonato_classificacao', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Classificação</a>
+  <a href="{{ url_for('campeonato_eliminatorias', campeonato_id=campeonato.id) }}" class="botao botao-fantasma">Eliminatórias</a>
+</nav>
+
+{% if classificacao %}
+<div class="cartao">
+  <div class="cartao-titulo"><span>📊</span> Classificação individual (parcial)</div>
+  <table class="tabela">
+    <thead>
+      <tr><th>Pos.</th><th>Jogador</th><th>Vitórias</th><th>Saldo</th></tr>
+    </thead>
+    <tbody>
+      {% for c in classificacao[:8] %}
+        <tr>
+          <td><strong>{{ c.posicao or loop.index }}</strong></td>
+          <td>{{ c.jogador_nome }}</td>
+          <td>{{ c.vitorias }}</td>
+          <td>{{ c.saldo_pontos }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if duplas %}
+<div class="cartao" style="margin-top: 1rem;">
+  <div class="cartao-titulo"><span>🤝</span> Duplas eliminatórias</div>
+  <div class="eliminatorias-grid">
+    {% for d in duplas %}
+      <div class="dupla-card">
+        <h4>{{ d.identificacao }}</h4>
+        <ul class="dupla-integrantes">
+          {% for i in d.integrantes %}
+            <li>• {{ i.jogador_nome }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

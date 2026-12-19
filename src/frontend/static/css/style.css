@@ -1,0 +1,549 @@
+/* Liga Beach Tennis — Estilos gerais */
+:root {
+  --cor-primaria: #0d6efd;
+  --cor-primaria-escuro: #0a58ca;
+  --cor-sucesso: #198754;
+  --cor-aviso: #ffc107;
+  --cor-perigo: #dc3545;
+  --cor-escuro: #212529;
+  --cor-claro: #f8f9fa;
+  --cor-borda: #dee2e6;
+  --cor-texto: #212529;
+  --cor-texto-suave: #6c757d;
+  --fundo: #ffffff;
+  --sombra: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  --raio: 0.375rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: #f5f7fa;
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Cabeçalho */
+.cabecalho {
+  background: var(--cor-escuro);
+  color: #fff;
+  padding: 0.75rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--sombra);
+}
+
+.cabecalho .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.marca {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.navegacao {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.navegacao a {
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--raio);
+  background: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.navegacao a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+}
+
+/* Mensagens (flash) */
+.mensagens {
+  margin: 1rem 0;
+}
+
+.alerta {
+  padding: 0.75rem 1rem;
+  border-radius: var(--raio);
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  animation: slideIn 0.3s ease;
+}
+
+.alerta.sucesso {
+  background: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #badbcc;
+}
+
+.alerta.erro {
+  background: #f8d7da;
+  color: #842029;
+  border: 1px solid #f5c2c7;
+}
+
+.alerta.aviso {
+  background: #fff3cd;
+  color: #664d00;
+  border: 1px solid #ffecb5;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Títulos */
+.titulo-pagina {
+  font-size: 1.75rem;
+  margin: 1.5rem 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.subtitulo {
+  font-size: 1.1rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 1rem;
+}
+
+/* Botões */
+.botao {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.botao-primario {
+  background: var(--cor-primaria);
+  color: #fff;
+  border-color: var(--cor-primaria);
+}
+
+.botao-primario:hover {
+  background: var(--cor-primaria-escuro);
+  border-color: var(--cor-primaria-escuro);
+  color: #fff;
+  text-decoration: none;
+}
+
+.botao-sucesso {
+  background: var(--cor-sucesso);
+  color: #fff;
+  border-color: var(--cor-sucesso);
+}
+
+.botao-sucesso:hover {
+  background: #157347;
+  text-decoration: none;
+}
+
+.botao-perigo {
+  background: var(--cor-perigo);
+  color: #fff;
+  border-color: var(--cor-perigo);
+}
+
+.botao-perigo:hover {
+  background: #bb2d3b;
+  text-decoration: none;
+}
+
+.botao-fantasma {
+  background: transparent;
+  color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
+.botao-fantasma:hover {
+  background: rgba(13, 110, 253, 0.1);
+  text-decoration: none;
+}
+
+.botao-bloqueado {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Cartão */
+.cartao {
+  background: var(--fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--sombra);
+}
+
+.cartao-titulo {
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Tabela */
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela th {
+  background: var(--cor-claro);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.tabela tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela tr:hover {
+  background: rgba(13, 110, 253, 0.04);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-preparacao { background: #e9ecef; color: var(--cor-texto-suave); }
+.badge-inscricoes_abertas { background: #cfe2ff; color: #084298; }
+.badge-inscricoes_encerradas { background: #fff3cd; color: #664d00; }
+.badge-organizacao { background: #e2e3e5; color: #383d41; }
+.badge-andamento { background: #d1e7dd; color: #0f5132; }
+.badge-finalizado { background: #cfe2ff; color: #084298; }
+
+.badge-pendente { background: #e9ecef; color: var(--cor-texto-suave); }
+.badge-realizada { background: #d1e7dd; color: #0f5132; }
+.badge-cancelada { background: #f8d7da; color: #842029; }
+
+/* Formularios */
+.formulario {
+  max-width: 520px;
+}
+
+.campo {
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  font-size: 1rem;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.campo-erro {
+  color: var(--cor-perigo);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.acoes-form {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+/* Grade responsiva (campeonatos) */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.cartao-campeonato {
+  background: var(--fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1rem;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+}
+
+.cartao-campeonato h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.cartao-campeonato .meta {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 0.75rem;
+}
+
+.cartao-campeonato .acao {
+  margin-top: auto;
+}
+
+/* Estatísticas */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat {
+  background: var(--fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+
+.stat .valor {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.stat .rotulo {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  margin-top: 0.25rem;
+}
+
+/* Partidas */
+.partida {
+  background: var(--fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--sombra);
+}
+
+.partida-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.partida-numero {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.lados {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.lado {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-claro);
+}
+
+.lado.titulo {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--cor-texto-suave);
+  background: #e9ecef;
+}
+
+.jogador-partida {
+  padding: 0.35rem 0;
+  font-size: 0.95rem;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.jogador-partida:last-child {
+  border-bottom: none;
+}
+
+.resultado-partida {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Eliminatórias */
+.eliminatorias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dupla-card {
+  background: var(--fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1rem;
+  box-shadow: var(--sombra);
+}
+
+.dupla-card h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.dupla-integrantes {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+}
+
+.dupla-integrantes li {
+  padding: 0.3rem 0;
+  font-size: 0.95rem;
+}
+
+/* Admin */
+.painel-admin {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.tabela-acao {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Responsividade */
+@media (max-width: 640px) {
+  .cabecalho .container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .navegacao {
+    justify-content: center;
+  }
+  .lados {
+    flex-direction: column;
+  }
+  .acoes-form {
+    flex-direction: column;
+  }
+  .acoes-form .botao {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.condicional-admin {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+
+.botao-link {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.botao-link:hover {
+  text-decoration: underline;
+}

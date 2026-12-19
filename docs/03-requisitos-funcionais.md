@@ -490,6 +490,28 @@ Critérios de aceitação:
 
 ---
 
+### 4.10. Área do atleta
+
+**RF034 — Criar conta e inscrever-se em campeonato**
+
+O atleta deverá poder criar uma conta própria e inscrever-se em campeonatos que estejam com as inscrições abertas.
+
+Critérios de aceitação:
+- Criar conta com nome, e-mail único e senha protegida por hash.
+- Permitir autenticação por e-mail e senha.
+- Permitir inscrição somente em campeonatos com inscrições abertas.
+- Impedir inscrição duplicada do mesmo atleta no mesmo campeonato.
+
+**RF035 — Acompanhar partidas e resultados próprios**
+
+O atleta deverá consultar, em sua área pessoal, os campeonatos em que está inscrito, suas partidas e os placares registrados.
+
+Critérios de aceitação:
+- Listar as inscrições do atleta.
+- Apresentar as partidas associadas a cada inscrição.
+- Apresentar placares quando registrados e indicar partidas ainda pendentes.
+- Permitir navegar para os detalhes e classificação pública do campeonato.
+
 ## 5. Resumo dos requisitos
 
 | Categoria | Requisitos | Quantidade |
@@ -503,7 +525,8 @@ Critérios de aceitação:
 | Duplas | RF024–RF025 | 2 |
 | Eliminatórias | RF026–RF030 | 5 |
 | Consulta e acompanhamento | RF031–RF033 | 3 |
-| **Total** | **RF001–RF033** | **33** |
+| Área do atleta | RF034–RF035 | 2 |
+| **Total** | **RF001–RF035** | **35** |
 
 ## 6. Regras de implementação
 

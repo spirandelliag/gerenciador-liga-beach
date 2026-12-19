@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Minha área — Liga Beach Tennis{% endblock %}
+{% block conteudo %}
+<div class="titulo-pagina">Olá, {{ conta.jogador.nome }}</div>
+<p class="subtitulo">Acompanhe suas inscrições, partidas e resultados.</p>
+{% if campeonatos %}
+  {% for item in campeonatos %}
+    <section class="cartao">
+      <div class="cartao-titulo">{{ item.inscricao.campeonato.nome }}</div>
+      <p>Situação da inscrição: <span class="badge badge-{{ item.inscricao.status }}">{{ item.inscricao.status }}</span></p>
+      <div class="acoes-form" style="justify-content:flex-start;">
+        <a class="botao botao-fantasma" href="{{ url_for('campeonato_detalhe', campeonato_id=item.inscricao.campeonato_id) }}">Ver campeonato</a>
+        <a class="botao botao-fantasma" href="{{ url_for('campeonato_classificacao', campeonato_id=item.inscricao.campeonato_id) }}">Classificação</a>
+      </div>
+      <h3>Minhas partidas</h3>
+      {% if item.partidas %}
+        <div class="tabela-responsiva"><table class="tabela">
+          <thead><tr><th>Etapa</th><th>Partida</th><th>Placar</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for participacao in item.partidas %}
+              {% set partida = participacao.partida %}
+              <tr>
+                <td>{{ partida.etapa.nome }}</td>
+                <td>Partida {{ partida.numero }}</td>
+                <td>
+                  {% if partida.resultado %}
+                    {% if participacao.lado == 'A' %}{{ partida.resultado.pontos_lado_a }} × {{ partida.resultado.pontos_lado_b }}{% else %}{{ partida.resultado.pontos_lado_b }} × {{ partida.resultado.pontos_lado_a }}{% endif %}
+                  {% else %}Aguardando resultado{% endif %}
+                </td>
+                <td><span class="badge badge-{{ partida.status }}">{{ partida.status }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table></div>
+      {% else %}
+        <p>As partidas ainda não foram geradas.</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+{% else %}
+  <div class="cartao"><p>Você ainda não está inscrito em nenhum campeonato.</p><a href="{{ url_for('index') }}" class="botao botao-primario">Ver campeonatos</a></div>
+{% endif %}
+{% endblock %}
